@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Python Programming Basics Quiz | Results</title>
+		<style>
+			:root {
+				color-scheme: light;
+				--bg: #f5f7fa;
+				--surface: #fff;
+				--ink: #192438;
+				--muted: #53637a;
+				--line: #dfe5ee;
+				--accent: #3656a5;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--ink);
+				font:
+					15px/1.55 system-ui,
+					-apple-system,
+					sans-serif;
+			}
+			main {
+				max-width: 1100px;
+				margin: auto;
+				padding: 36px 20px 48px;
+			}
+			header {
+				margin-bottom: 24px;
+			}
+			.eyebrow {
+				font-size: 12px;
+				font-weight: 750;
+				letter-spacing: 0.11em;
+				text-transform: uppercase;
+				color: var(--accent);
+			}
+			h1 {
+				font-size: clamp(26px, 4vw, 38px);
+				line-height: 1.15;
+				letter-spacing: -0.03em;
+				margin: 8px 0;
+			}
+			p {
+				margin: 8px 0;
+			}
+			.muted,
+			.subtitle {
+				color: var(--muted);
+			}
+			.metrics {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+				gap: 12px;
+				margin-bottom: 22px;
+			}
+			.metric {
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				padding: 15px;
+				background: var(--surface);
+			}
+			.metric span {
+				display: block;
+				font-size: 13px;
+				color: var(--muted);
+			}
+			.metric strong {
+				display: block;
+				font-size: 27px;
+				line-height: 1.2;
+				margin-top: 5px;
+				font-variant-numeric: tabular-nums;
+			}
+			.panel {
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: 14px;
+				overflow: hidden;
+			}
+			.controls {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: end;
+				gap: 14px;
+				padding: 18px;
+			}
+			.control {
+				display: grid;
+				gap: 5px;
+				flex: 1;
+				min-width: 170px;
+			}
+			.control label {
+				font-size: 12px;
+				font-weight: 650;
+				color: var(--muted);
+			}
+			select,
+			input {
+				min-height: 42px;
+				font: inherit;
+				border: 1px solid #bbc6d7;
+				border-radius: 8px;
+				padding: 8px 10px;
+				background: white;
+				color: var(--ink);
+				width: 100%;
+			}
+			select:focus,
+			input:focus,
+			summary:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: 2px;
+			}
+			.table-wrap {
+				overflow-x: auto;
+			}
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				min-width: 740px;
+				text-align: left;
+			}
+			thead {
+				background: #edf1f7;
+			}
+			thead th {
+				font-size: 12px;
+				color: #42536a;
+				white-space: nowrap;
+			}
+			th,
+			td {
+				padding: 12px 14px;
+				border-bottom: 1px solid var(--line);
+				vertical-align: top;
+			}
+			tbody th {
+				font-weight: 600;
+				min-width: 180px;
+			}
+			tbody tr:last-child > * {
+				border-bottom: 0;
+			}
+			tbody tr:hover {
+				background: #f8faff;
+			}
+			.num {
+				font-variant-numeric: tabular-nums;
+				white-space: nowrap;
+			}
+			.status {
+				font-size: 12px;
+				font-weight: 700;
+				border-radius: 5px;
+				padding: 3px 8px;
+				display: inline-block;
+			}
+			.pass {
+				background: #e5f5eb;
+				color: #17633a;
+			}
+			.fail {
+				background: #fbe8e8;
+				color: #a12c31;
+			}
+			summary {
+				cursor: pointer;
+				color: var(--accent);
+				font-size: 13px;
+				white-space: nowrap;
+			}
+			details ul {
+				padding-left: 17px;
+				margin: 7px 0;
+				font-variant-numeric: tabular-nums;
+			}
+			.count {
+				padding: 10px 18px;
+				color: var(--muted);
+				font-size: 13px;
+				border-top: 1px solid var(--line);
+			}
+			footer {
+				font-size: 13px;
+				color: var(--muted);
+				margin-top: 20px;
+			}
+			footer details summary {
+				white-space: normal;
+			}
+			footer details p {
+				max-width: 90ch;
+			}
+			.empty {
+				padding: 20px;
+				text-align: center;
+			}
+			@media (max-width: 600px) {
+				main {
+					padding: 24px 12px;
+				}
+				.metrics {
+					grid-template-columns: repeat(2, 1fr);
+				}
+				.controls {
+					padding: 12px;
+					gap: 10px;
+				}
+				.control {
+					min-width: 140px;
+				}
+				.control:first-child {
+					flex-basis: 100%;
+				}
+			}
+			@media print {
+				body {
+					background: white;
+				}
+				.controls {
+					display: none;
+				}
+				main {
+					padding: 0;
+				}
+				.panel {
+					border: none;
+				}
+				.table-wrap {
+					overflow: visible;
+				}
+				table {
+					min-width: 0;
+				}
+				th,
+				td {
+					padding: 6px;
+					font-size: 11px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<header>
+				<div class="eyebrow">Assessment results</div>
+				<h1>Python Programming Basics Quiz</h1>
+				<p class="subtitle">
+					Best attempt per student · Pass above 50% · Time taken in
+					minutes:seconds
+				</p>
+			</header>
+			<section class="metrics" aria-label="Class summary">
+				<div class="metric">
+					<span>Students</span><strong>39</strong>
+				</div>
+				<div class="metric">
+					<span>Total attempts</span><strong>59</strong>
+				</div>
+				<div class="metric"><span>Passed</span><strong>18</strong></div>
+				<div class="metric"><span>Failed</span><strong>21</strong></div>
+				<div class="metric">
+					<span>Pass rate</span><strong>46.2%</strong>
+				</div>
+				<div class="metric">
+					<span>Average best score</span><strong>52.6%</strong>
+				</div>
+			</section>
+			<section class="panel" aria-label="Student results">
+				<div class="controls">
+					<div class="control">
+						<label for="search">Search student</label
+						><input
+							id="search"
+							type="search"
+							placeholder="Enter a name"
+						/>
+					</div>
+					<div class="control">
+						<label for="sort">Sort by</label
+						><select id="sort">
+							<option value="desc">
+								Percentage: Highest to lowest
+							</option>
+							<option value="asc">
+								Percentage: Lowest to highest
+							</option>
+							<option value="name">
+								Name: Alphabetical (A–Z)
+							</option>
+						</select>
+					</div>
+					<div class="control">
+						<label for="filter">Filter by result</label
+						><select id="filter">
+							<option value="all">All results</option>
+							<option value="Pass">Passed</option>
+							<option value="Fail">Failed</option>
+						</select>
+					</div>
+				</div>
+				<div
+					class="table-wrap"
+					tabindex="0"
+					role="region"
+					aria-label="Scrollable results table"
+				>
+					<table>
+						<thead>
+							<tr>
+								<th scope="col">Student name</th>
+								<th scope="col">Time taken</th>
+								<th scope="col">Best score</th>
+								<th scope="col">Result</th>
+								<th scope="col">Attempts</th>
+								<th scope="col">Other scores</th>
+							</tr>
+						</thead>
+						<tbody id="rows">
+							<tr
+								data-score="90"
+								data-name="Zohaib"
+								data-status="Pass"
+							>
+								<th scope="row">Zohaib</th>
+								<td class="num">09:10</td>
+								<td class="num"><strong>90%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="87"
+								data-name="Rao Ibrahim"
+								data-status="Pass"
+							>
+								<th scope="row">Rao Ibrahim</th>
+								<td class="num">17:18</td>
+								<td class="num"><strong>87%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="80"
+								data-name="Rao M Qasim"
+								data-status="Pass"
+							>
+								<th scope="row">Rao M Qasim</th>
+								<td class="num">14:31</td>
+								<td class="num"><strong>80%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="77"
+								data-name="Muhammad Hussain Mushtaq"
+								data-status="Pass"
+							>
+								<th scope="row">Muhammad Hussain Mushtaq</th>
+								<td class="num">08:35</td>
+								<td class="num"><strong>77%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">2</td>
+								<td>
+									<details>
+										<summary>View 1 other attempt</summary>
+										<ul>
+											<li>
+												67%
+												<span class="muted"
+													>· 12:11</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="77"
+								data-name="Usman"
+								data-status="Pass"
+							>
+								<th scope="row">Usman</th>
+								<td class="num">12:00</td>
+								<td class="num"><strong>77%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">2</td>
+								<td>
+									<details>
+										<summary>View 1 other attempt</summary>
+										<ul>
+											<li>
+												47%
+												<span class="muted"
+													>· 10:41</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="73"
+								data-name="Zulqarnain Mavia"
+								data-status="Pass"
+							>
+								<th scope="row">Zulqarnain Mavia</th>
+								<td class="num">17:54</td>
+								<td class="num"><strong>73%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">2</td>
+								<td>
+									<details>
+										<summary>View 1 other attempt</summary>
+										<ul>
+											<li>
+												30%
+												<span class="muted"
+													>· 08:28</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="70"
+								data-name="Adeel Ahmed"
+								data-status="Pass"
+							>
+								<th scope="row">Adeel Ahmed</th>
+								<td class="num">07:16</td>
+								<td class="num"><strong>70%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">2</td>
+								<td>
+									<details>
+										<summary>View 1 other attempt</summary>
+										<ul>
+											<li>
+												60%
+												<span class="muted"
+													>· 12:33</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="67"
+								data-name="M Tayyab Iqbal"
+								data-status="Pass"
+							>
+								<th scope="row">M Tayyab Iqbal</th>
+								<td class="num">11:45</td>
+								<td class="num"><strong>67%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">3</td>
+								<td>
+									<details>
+										<summary>View 2 other attempts</summary>
+										<ul>
+											<li>
+												53%
+												<span class="muted"
+													>· 09:02</span
+												>
+											</li>
+											<li>
+												37%
+												<span class="muted"
+													>· 20:11</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="67"
+								data-name="Muhammad Absar"
+								data-status="Pass"
+							>
+								<th scope="row">Muhammad Absar</th>
+								<td class="num">18:44</td>
+								<td class="num"><strong>67%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">3</td>
+								<td>
+									<details>
+										<summary>View 2 other attempts</summary>
+										<ul>
+											<li>
+												40%
+												<span class="muted"
+													>· 09:21</span
+												>
+											</li>
+											<li>
+												13%
+												<span class="muted"
+													>· 01:28</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="67"
+								data-name="Musab Rameez"
+								data-status="Pass"
+							>
+								<th scope="row">Musab Rameez</th>
+								<td class="num">09:47</td>
+								<td class="num"><strong>67%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="67"
+								data-name="Shakeel"
+								data-status="Pass"
+							>
+								<th scope="row">Shakeel</th>
+								<td class="num">13:57</td>
+								<td class="num"><strong>67%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">2</td>
+								<td>
+									<details>
+										<summary>View 1 other attempt</summary>
+										<ul>
+											<li>
+												63%
+												<span class="muted"
+													>· 16:05</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="63"
+								data-name="Ayan Ali"
+								data-status="Pass"
+							>
+								<th scope="row">Ayan Ali</th>
+								<td class="num">05:49</td>
+								<td class="num"><strong>63%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="60"
+								data-name="Abdullah Asghar"
+								data-status="Pass"
+							>
+								<th scope="row">Abdullah Asghar</th>
+								<td class="num">40:16</td>
+								<td class="num"><strong>60%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="60"
+								data-name="Gufran Shah"
+								data-status="Pass"
+							>
+								<th scope="row">Gufran Shah</th>
+								<td class="num">16:22</td>
+								<td class="num"><strong>60%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="60"
+								data-name="M Hassan Mushtaq"
+								data-status="Pass"
+							>
+								<th scope="row">M Hassan Mushtaq</th>
+								<td class="num">07:14</td>
+								<td class="num"><strong>60%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">2</td>
+								<td>
+									<details>
+										<summary>View 1 other attempt</summary>
+										<ul>
+											<li>
+												23%
+												<span class="muted"
+													>· 10:50</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="60"
+								data-name="Rana Ammar"
+								data-status="Pass"
+							>
+								<th scope="row">Rana Ammar</th>
+								<td class="num">20:01</td>
+								<td class="num"><strong>60%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="57"
+								data-name="Hassan Bin Asad"
+								data-status="Pass"
+							>
+								<th scope="row">Hassan Bin Asad</th>
+								<td class="num">23:39</td>
+								<td class="num"><strong>57%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="57"
+								data-name="M Reyan"
+								data-status="Pass"
+							>
+								<th scope="row">M Reyan</th>
+								<td class="num">07:23</td>
+								<td class="num"><strong>57%</strong></td>
+								<td><span class="status pass">Pass</span></td>
+								<td class="num">2</td>
+								<td>
+									<details>
+										<summary>View 1 other attempt</summary>
+										<ul>
+											<li>
+												40%
+												<span class="muted"
+													>· 06:07</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="50"
+								data-name="Asadullah Rao"
+								data-status="Fail"
+							>
+								<th scope="row">Asadullah Rao</th>
+								<td class="num">19:18</td>
+								<td class="num"><strong>50%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="50"
+								data-name="M Umair Gujjar"
+								data-status="Fail"
+							>
+								<th scope="row">M Umair Gujjar</th>
+								<td class="num">12:45</td>
+								<td class="num"><strong>50%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="50"
+								data-name="Muhammad Hammad Muhammad Faheem Ashraf"
+								data-status="Fail"
+							>
+								<th scope="row">
+									Muhammad Hammad Muhammad Faheem Ashraf
+								</th>
+								<td class="num">12:52</td>
+								<td class="num"><strong>50%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">2</td>
+								<td>
+									<details>
+										<summary>View 1 other attempt</summary>
+										<ul>
+											<li>
+												40%
+												<span class="muted"
+													>· 13:52</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="50"
+								data-name="Saad Bin Usman"
+								data-status="Fail"
+							>
+								<th scope="row">Saad Bin Usman</th>
+								<td class="num">04:16</td>
+								<td class="num"><strong>50%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">2</td>
+								<td>
+									<details>
+										<summary>View 1 other attempt</summary>
+										<ul>
+											<li>
+												47%
+												<span class="muted"
+													>· 05:14</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="50"
+								data-name="Saifullah Naeem"
+								data-status="Fail"
+							>
+								<th scope="row">Saifullah Naeem</th>
+								<td class="num">16:24</td>
+								<td class="num"><strong>50%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="47"
+								data-name="Abdulrehan"
+								data-status="Fail"
+							>
+								<th scope="row">Abdulrehan</th>
+								<td class="num">07:02</td>
+								<td class="num"><strong>47%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="47"
+								data-name="Aliyan"
+								data-status="Fail"
+							>
+								<th scope="row">Aliyan</th>
+								<td class="num">25:24</td>
+								<td class="num"><strong>47%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="43"
+								data-name="Abdul Moiez"
+								data-status="Fail"
+							>
+								<th scope="row">Abdul Moiez</th>
+								<td class="num">10:38</td>
+								<td class="num"><strong>43%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">3</td>
+								<td>
+									<details>
+										<summary>View 2 other attempts</summary>
+										<ul>
+											<li>
+												23%
+												<span class="muted"
+													>· 09:15</span
+												>
+											</li>
+											<li>
+												20%
+												<span class="muted"
+													>· 12:51</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="43"
+								data-name="Mutahir Ali"
+								data-status="Fail"
+							>
+								<th scope="row">Mutahir Ali</th>
+								<td class="num">06:26</td>
+								<td class="num"><strong>43%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">2</td>
+								<td>
+									<details>
+										<summary>View 1 other attempt</summary>
+										<ul>
+											<li>
+												37%
+												<span class="muted"
+													>· 09:08</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="43"
+								data-name="Syed Yaseen Shah"
+								data-status="Fail"
+							>
+								<th scope="row">Syed Yaseen Shah</th>
+								<td class="num">16:54</td>
+								<td class="num"><strong>43%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">2</td>
+								<td>
+									<details>
+										<summary>View 1 other attempt</summary>
+										<ul>
+											<li>
+												27%
+												<span class="muted"
+													>· 01:31</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="40"
+								data-name="Haseeb Ullah Khan"
+								data-status="Fail"
+							>
+								<th scope="row">Haseeb Ullah Khan</th>
+								<td class="num">02:28</td>
+								<td class="num"><strong>40%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">3</td>
+								<td>
+									<details>
+										<summary>View 2 other attempts</summary>
+										<ul>
+											<li>
+												27%
+												<span class="muted"
+													>· 02:00</span
+												>
+											</li>
+											<li>
+												20%
+												<span class="muted"
+													>· 01:17</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="40"
+								data-name="Jawad Ali"
+								data-status="Fail"
+							>
+								<th scope="row">Jawad Ali</th>
+								<td class="num">05:53</td>
+								<td class="num"><strong>40%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="40"
+								data-name="M Awais Habib"
+								data-status="Fail"
+							>
+								<th scope="row">M Awais Habib</th>
+								<td class="num">16:51</td>
+								<td class="num"><strong>40%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="40"
+								data-name="Uzair Ali"
+								data-status="Fail"
+							>
+								<th scope="row">Uzair Ali</th>
+								<td class="num">10:50</td>
+								<td class="num"><strong>40%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="37"
+								data-name="Muhammad Muzammil"
+								data-status="Fail"
+							>
+								<th scope="row">Muhammad Muzammil</th>
+								<td class="num">04:37</td>
+								<td class="num"><strong>37%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">2</td>
+								<td>
+									<details>
+										<summary>View 1 other attempt</summary>
+										<ul>
+											<li>
+												23%
+												<span class="muted"
+													>· 06:21</span
+												>
+											</li>
+										</ul>
+									</details>
+								</td>
+							</tr>
+							<tr
+								data-score="33"
+								data-name="Syed Kashan Ali Shah"
+								data-status="Fail"
+							>
+								<th scope="row">Syed Kashan Ali Shah</th>
+								<td class="num">16:44</td>
+								<td class="num"><strong>33%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="30"
+								data-name="Saran Ali"
+								data-status="Fail"
+							>
+								<th scope="row">Saran Ali</th>
+								<td class="num">11:11</td>
+								<td class="num"><strong>30%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="27"
+								data-name="Ameer Ali"
+								data-status="Fail"
+							>
+								<th scope="row">Ameer Ali</th>
+								<td class="num">06:42</td>
+								<td class="num"><strong>27%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="27"
+								data-name="Raza E Mustafa"
+								data-status="Fail"
+							>
+								<th scope="row">Raza E Mustafa</th>
+								<td class="num">18:02</td>
+								<td class="num"><strong>27%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="20"
+								data-name="Hamza"
+								data-status="Fail"
+							>
+								<th scope="row">Hamza</th>
+								<td class="num">06:55</td>
+								<td class="num"><strong>20%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+							<tr
+								data-score="7"
+								data-name="Fasih"
+								data-status="Fail"
+							>
+								<th scope="row">Fasih</th>
+								<td class="num">03:17</td>
+								<td class="num"><strong>7%</strong></td>
+								<td><span class="status fail">Fail</span></td>
+								<td class="num">1</td>
+								<td><span class="muted">—</span></td>
+							</tr>
+						</tbody>
+					</table>
+					<p id="empty" class="empty" hidden>
+						No students match your filters.
+					</p>
+				</div>
+				<div id="count" class="count" aria-live="polite">
+					Showing 39 students
+				</div>
+			</section>
+			<footer>
+				<p>
+					Only the highest-scoring attempt determines the result.
+					Other attempts can be expanded to view their percentages and
+					durations. Equal best scores use the shorter duration.
+				</p>
+				<details>
+					<summary>Data verification notes</summary>
+					<p>
+						Names were standardized for capitalization and spacing.
+						Hammad Faheem was grouped with Muhammad Hammad Muhammad
+						Faheem Ashraf; Hussain Mushtaq with Muhammad Hussain
+						Mushtaq; M: Hassan Mushtaq with M: Hasssan Mushtaq.
+						These name matches are provisional and should be
+						verified. Hassan and Hussain remain separate students.
+						One duplicate screenshot containing five attempts was
+						excluded.
+					</p>
+					<p>
+						IDs and submission timestamps are excluded. Results were
+						recalculated rather than copied from the original status
+						labels.
+					</p>
+				</details>
+			</footer>
+		</main>
+		<script>
+			const body = document.querySelector("#rows");
+			const rows = Array.from(body.querySelectorAll("tr"));
+			const search = document.querySelector("#search"),
+				sort = document.querySelector("#sort"),
+				filter = document.querySelector("#filter");
+			function render() {
+				const query = search.value.trim().toLowerCase();
+				const nameOrder = (a, b) =>
+					a.dataset.name.localeCompare(b.dataset.name, "en", {
+						sensitivity: "base",
+					});
+				const score = (row) => Number(row.dataset.score);
+				const ordered = [...rows].sort((a, b) =>
+					sort.value === "name"
+						? nameOrder(a, b)
+						: (sort.value === "asc"
+								? score(a) - score(b)
+								: score(b) - score(a)) || nameOrder(a, b),
+				);
+				let visible = 0;
+				for (const row of ordered) {
+					row.hidden = !(
+						row.dataset.name.toLowerCase().includes(query) &&
+						(filter.value === "all" ||
+							row.dataset.status === filter.value)
+					);
+					if (!row.hidden) visible++;
+					body.appendChild(row);
+				}
+				document.querySelector("#count").textContent =
+					`Showing ${visible} of ${rows.length} students`;
+				document.querySelector("#empty").hidden = visible !== 0;
+			}
+			search.addEventListener("input", render);
+			sort.addEventListener("change", render);
+			filter.addEventListener("change", render);
+			render();
+		</script>
+	</body>
+</html>
